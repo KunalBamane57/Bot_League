@@ -41,8 +41,8 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(
   return { ref, isVisible }
 }
 
-export function useStaggerReveal(count: number, options: ScrollRevealOptions = {}) {
-  const containerRef = useRef<HTMLDivElement>(null)
+export function useStaggerReveal<T extends HTMLElement = HTMLDivElement>(count: number, options: ScrollRevealOptions = {}) {
+  const containerRef = useRef<T>(null)
   const [visibleItems, setVisibleItems] = useState<boolean[]>(new Array(count).fill(false))
   const { threshold = 0.1, rootMargin = '0px 0px -40px 0px', triggerOnce = true } = options
 

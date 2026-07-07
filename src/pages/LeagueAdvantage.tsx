@@ -27,7 +27,7 @@ function BenefitItem({ title, description, icon }: { title: string; description:
 
 function LeagueAdvantage() {
   const titleReveal = useScrollReveal()
-  const benefitStagger = useStaggerReveal(4)
+  const benefitStagger = useStaggerReveal<HTMLUListElement>(4)
   const imageReveal = useScrollReveal()
 
   return (
