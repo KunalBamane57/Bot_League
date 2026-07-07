@@ -1,0 +1,552 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Roboto:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --color-page-bg: #1a1919;
+  --color-surface: #1e1e1e;
+  --color-surface-strong: #000000;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: rgba(255, 255, 255, 0.96);
+  --color-text-muted: rgba(255, 255, 255, 0.4);
+  --color-border-soft: rgba(217, 217, 217, 0.36);
+  --color-border-subtle: rgba(217, 217, 217, 0.4);
+  --color-accent: #ff4c4c;
+  --color-accent-dark: #992e2e;
+  --color-overlay: rgba(255, 255, 255, 0.39);
+  --color-shadow: rgba(0, 0, 0, 0.25);
+
+  --font-display: "Orbitron", sans-serif;
+  --font-body: "Roboto", sans-serif;
+}
+
+@theme {
+  --color-page: #1a1919;
+  --color-surface: #1e1e1e;
+  --color-surface-strong: #000000;
+  --color-primary: #ffffff;
+  --color-secondary: rgba(255, 255, 255, 0.96);
+  --color-muted: rgba(255, 255, 255, 0.4);
+  --color-border-soft: rgba(217, 217, 217, 0.36);
+  --color-border-subtle: rgba(217, 217, 217, 0.4);
+  --color-accent: #ff4c4c;
+  --color-accent-dark: #992e2e;
+  --color-overlay: rgba(255, 255, 255, 0.39);
+  --color-shadow: rgba(0, 0, 0, 0.25);
+  --font-display: "Orbitron", sans-serif;
+  --font-body: "Roboto", sans-serif;
+}
+
+.font-orbitron-400 {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.font-orbitron-500 {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+.font-orbitron-600 {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.font-orbitron-700 {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.font-orbitron-800 {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.font-orbitron-900 {
+  font-family: var(--font-display);
+  font-weight: 900;
+}
+
+/* ============================================
+   SCROLL REVEAL ANIMATIONS
+   ============================================ */
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-reveal-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.scroll-reveal-right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.scroll-reveal-scale {
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal-scale.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.scroll-reveal-rotate {
+  opacity: 0;
+  transform: translateY(30px) rotateX(8deg);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal-rotate.visible {
+  opacity: 1;
+  transform: translateY(0) rotateX(0deg);
+}
+
+/* ============================================
+   HERO SECTION ANIMATIONS
+   ============================================ */
+
+@keyframes heroTitleSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(50px) skewY(2deg);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) skewY(0deg);
+    filter: blur(0);
+  }
+}
+
+@keyframes heroSubtitleFade {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroButtonReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes liveBadgePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 76, 76, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 76, 76, 0);
+  }
+}
+
+@keyframes liveDotBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes heroImageZoom {
+  0% {
+    transform: scale(1.08);
+    filter: brightness(0.6);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.hero-title {
+  animation: heroTitleSlide 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+.hero-subtitle {
+  animation: heroSubtitleFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+}
+
+.hero-buttons {
+  animation: heroButtonReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.9s both;
+}
+
+.hero-image-animate {
+  animation: heroImageZoom 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.live-badge {
+  animation: liveBadgePulse 2s ease-in-out infinite;
+}
+
+.live-dot {
+  animation: liveDotBlink 1.2s ease-in-out infinite;
+}
+
+.hero-live-banner {
+  animation: heroSubtitleFade 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+/* ============================================
+   3D ROBOT ANIMATIONS
+   ============================================ */
+
+@keyframes robotEyePulse {
+  0%, 100% {
+    box-shadow: 0 0 15px #ff4c4c, 0 0 30px rgba(255, 76, 76, 0.5);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 25px #ff4c4c, 0 0 50px rgba(255, 76, 76, 0.7);
+    transform: scale(1.08);
+  }
+}
+
+@keyframes robotMouthGlow {
+  0%, 100% {
+    opacity: 0.6;
+    width: 40px;
+  }
+  50% {
+    opacity: 1;
+    width: 50px;
+  }
+}
+
+@keyframes antennaPulse {
+  0%, 100% {
+    box-shadow: 0 0 15px #ff4c4c, 0 0 30px rgba(255, 76, 76, 0.3);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 25px #ff4c4c, 0 0 50px rgba(255, 76, 76, 0.6);
+    transform: scale(1.2);
+  }
+}
+
+@keyframes chestPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(45, 27, 255, 0.2);
+    background: radial-gradient(circle, rgba(45, 27, 255, 0.2), transparent);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(45, 27, 255, 0.5);
+    background: radial-gradient(circle, rgba(45, 27, 255, 0.5), transparent);
+  }
+}
+
+@keyframes circuitBlink {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes armSwing {
+  0%, 100% { transform: translateZ(20px) rotateZ(8deg); }
+  50% { transform: translateZ(20px) rotateZ(-3deg); }
+}
+
+@keyframes shadowPulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scaleX(1.15);
+  }
+}
+
+/* ============================================
+   CARD HOVER 3D EFFECTS
+   ============================================ */
+
+.card-3d {
+  transition: transform 0.4s cubic-bezier(0.03, 0.98, 0.52, 0.99),
+              box-shadow 0.4s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card-3d:hover {
+  transform: perspective(800px) rotateX(2deg) rotateY(-2deg) translateY(-6px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3),
+              0 0 30px rgba(255, 76, 76, 0.08);
+}
+
+/* ============================================
+   FLOATING / AMBIENT ANIMATIONS
+   ============================================ */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes scanLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(255, 76, 76, 0.2); }
+  50% { border-color: rgba(255, 76, 76, 0.5); }
+}
+
+@keyframes textGlow {
+  0%, 100% { text-shadow: 0 0 5px rgba(255, 76, 76, 0.3); }
+  50% { text-shadow: 0 0 20px rgba(255, 76, 76, 0.6), 0 0 40px rgba(255, 76, 76, 0.2); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,76,76,0.08) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradientShift 6s ease infinite;
+}
+
+.animate-border-glow {
+  animation: borderGlow 3s ease-in-out infinite;
+}
+
+.animate-text-glow {
+  animation: textGlow 3s ease-in-out infinite;
+}
+
+/* ============================================
+   JOURNEY CONNECTOR ANIMATION
+   ============================================ */
+
+@keyframes lineExpand {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes lineGlow {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(45, 27, 255, 0.3);
+    opacity: 0.7;
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(45, 27, 255, 0.7), 0 0 40px rgba(45, 27, 255, 0.2);
+    opacity: 1;
+  }
+}
+
+.journey-line-animated {
+  transform-origin: left center;
+  animation: lineExpand 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both,
+             lineGlow 3s ease-in-out 1.7s infinite;
+}
+
+/* ============================================
+   JOURNEY STEP CIRCLE PULSE
+   ============================================ */
+
+@keyframes circlePulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.journey-circle-pulse::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #2d1bff;
+  animation: circlePulseRing 2s ease-out infinite;
+}
+
+/* ============================================
+   BUTTON MICRO-INTERACTIONS
+   ============================================ */
+
+.btn-hover-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-hover-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.15) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+
+.btn-hover-glow:hover::before {
+  transform: translateX(100%);
+}
+
+/* ============================================
+   GRID PATTERN OVERLAY
+   ============================================ */
+
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(255, 76, 76, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 76, 76, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ============================================
+   SMOOTH SCROLL & GLOBAL POLISH
+   ============================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1919;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff4c4c, #992e2e);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ff6b6b, #ff4c4c);
+}
+
+/* Selection color */
+::selection {
+  background: rgba(255, 76, 76, 0.3);
+  color: #fff;
+}
+
+/* ============================================
+   STAGGER DELAY UTILITIES
+   ============================================ */
+
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+.stagger-5 { transition-delay: 0.5s; }
+.stagger-6 { transition-delay: 0.6s; }
+
+/* ============================================
+   SECTION DIVIDER
+   ============================================ */
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 76, 76, 0.3) 20%,
+    rgba(255, 76, 76, 0.5) 50%,
+    rgba(255, 76, 76, 0.3) 80%,
+    transparent 100%
+  );
+  animation: shimmer 4s linear infinite;
+  background-size: 200% 100%;
+}
+
+/* ============================================
+   TILT CARD ON HOVER (via data attrs)
+   ============================================ */
+
+.tilt-card {
+  transition: transform 0.3s cubic-bezier(0.03, 0.98, 0.52, 0.99);
+  transform-style: preserve-3d;
+}
+
+.tilt-card:hover {
+  transform: perspective(600px) rotateX(3deg) rotateY(-3deg) translateZ(10px);
+}
+
+/* ============================================
+   SPONSOR LOGO HOVER
+   ============================================ */
+
+.sponsor-logo {
+  transition: all 0.3s ease;
+  filter: grayscale(30%) brightness(0.85);
+}
+
+.sponsor-logo:hover {
+  filter: grayscale(0%) brightness(1);
+  transform: scale(1.08);
+}
